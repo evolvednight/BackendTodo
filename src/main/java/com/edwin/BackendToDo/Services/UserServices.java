@@ -11,11 +11,13 @@ public class UserServices {
 
 	@Autowired
 	UserRepository userRepository;
-	
+
 	public void save(User user) {
 		userRepository.save(user);
+
+
 	}
-	
+//
 	public User getUser(int id) {
 		User user = userRepository.findUserByUserId(id);
 		return user;

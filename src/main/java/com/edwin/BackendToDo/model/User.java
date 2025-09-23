@@ -4,6 +4,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import java.util.Set;
 
 @Entity
 @Table(name = "user")
@@ -15,6 +16,7 @@ public class User {
 	private String name;
 	private String email;
 	private String username;
+	private Set<String> roles;
 	
 	public int getId() {
 		return userId;
@@ -46,4 +48,12 @@ public class User {
 		this.username = username;
 	}
 	public User() {}
+
+	public Set<String> getRoles() {
+		return roles;
+	}
+
+	public void setRoles(Set<String> roles) {
+		this.roles = roles;
+	}
 }

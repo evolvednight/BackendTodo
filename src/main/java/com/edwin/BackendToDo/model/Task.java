@@ -63,6 +63,9 @@ public class Task {
         this.isComplete = isComplete;
     }
     
+    public Task() {
+    	
+    }
     
 
 }
