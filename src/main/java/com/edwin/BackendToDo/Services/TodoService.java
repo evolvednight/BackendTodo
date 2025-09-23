@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -37,14 +38,19 @@ public class TodoService {
     // Future of 10 queries based on the UUID of the todolist and get the top 10 of each
     // then combine them using a min prio queue
     public List<TodoItemDTO> getTopTodoItems(Long userId) {
-        int topN = 10;
-        // get all the todolist by userid
-        // then query the todolist items by their scores
-        // sort all the todoitems by their scores
+        return getTopTodoItems(userId, 10);
+    }
 
+    public List<TodoItemDTO> getTopTodoItems(Long userId, int topN) {
+        // TODO: Replace mocked list with repository-backed query when available
         List<TodoItem> items = new ArrayList<>();
 
-        return items.stream().map(TodoItem::convertToDTO).collect(Collectors.toList());
+        // sort by score descending and take topN
+        return items.stream()
+                .sorted(Comparator.comparingInt(TodoItem::getScore).reversed())
+                .limit(topN)
+                .map(TodoItem::convertToDTO)
+                .collect(Collectors.toList());
 
     }
 
