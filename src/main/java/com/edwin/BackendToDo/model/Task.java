@@ -1,6 +1,7 @@
 package com.edwin.BackendToDo.model;
 
 import java.util.Date;
+import javax.persistence.Column;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -19,6 +20,13 @@ public class Task {
     private boolean isComplete;
     private Date date;
     private Date finishDate;
+    // CRDT metadata
+    @Column(name = "last_updated_at")
+    private Date lastUpdatedAt;
+    @Column(name = "last_updated_by")
+    private String lastUpdatedBy;
+    @Column(name = "version")
+    private long version;
     
     public int getTaskId( ) {
     	return taskId;
@@ -65,6 +73,25 @@ public class Task {
     
     public Task() {
     	
+    }
+    
+    public Date getLastUpdatedAt() {
+    	return lastUpdatedAt;
+    }
+    public void setLastUpdatedAt(Date lastUpdatedAt) {
+    	this.lastUpdatedAt = lastUpdatedAt;
+    }
+    public String getLastUpdatedBy() {
+    	return lastUpdatedBy;
+    }
+    public void setLastUpdatedBy(String lastUpdatedBy) {
+    	this.lastUpdatedBy = lastUpdatedBy;
+    }
+    public long getVersion() {
+    	return version;
+    }
+    public void setVersion(long version) {
+    	this.version = version;
     }
     
 
